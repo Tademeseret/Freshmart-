@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FreshMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shopping-basket"></i>
+                <span data-i18n="brand">FreshMart</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+                <li><a href="products.html" class="nav-link" data-i18n="nav_products">Products</a></li>
+                <li><a href="about.html" class="nav-link active" data-i18n="nav_about">About</a></li>
+                <li><a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+                <li><a href="login.html" class="nav-link" id="auth-link" data-i18n="nav_login">Login</a></li>
+                <li><a href="admin.html" class="nav-link admin-link" id="admin-link" style="display: none;" data-i18n="nav_admin">Admin</a></li>
+                <li><a href="cart.html" class="nav-link cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button></li>
+                <li>
+                    <select id="lang-select">
+                        <option value="en">English</option>
+                        <option value="am">አማርኛ</option>
+                        <option value="om">Afaan Oromoo</option>
+                        <option value="ti">ትግርኛ</option>
+                        <option value="so">Soomaali</option>
+                    </select>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <h1 class="page-title" data-i18n="about_title">About FreshMart</h1>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-i18n="about_welcome">Welcome to FreshMart</h2>
+                    <p>FreshMart is Ethiopia's premier online supermarket, dedicated to bringing fresh, high-quality groceries directly to your doorstep. Founded in 2024, we have revolutionized the way Ethiopians shop for their daily essentials.</p>
+                    
+                    <p>Our commitment to excellence drives us to source the finest products from local farmers and trusted suppliers, ensuring that every item in your cart meets our rigorous quality standards.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&h=400&fit=crop" alt="Fresh Groceries">
+                </div>
+            </div>
+
+            <!-- Mission & Values -->
+            <div class="mission-values">
+                <div class="mission">
+                    <h3><i class="fas fa-bullseye"></i> <span data-i18n="our_mission">Our Mission</span></h3>
+                    <p>To make fresh, quality groceries accessible to every Ethiopian household through convenient online shopping and reliable delivery services, while supporting local farmers and communities.</p>
+                </div>
+                
+                <div class="values">
+                    <h3><i class="fas fa-heart"></i> <span data-i18n="our_values">Our Values</span></h3>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <i class="fas fa-leaf"></i>
+                            <h4 data-i18n="value_freshness">Freshness</h4>
+                            <p>We guarantee the freshest products by maintaining optimal storage conditions and fast delivery.</p>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4 data-i18n="value_quality">Quality</h4>
+                            <p>Every product is carefully selected and inspected to meet our high-quality standards.</p>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-handshake"></i>
+                            <h4 data-i18n="value_trust">Trust</h4>
+                            <p>Building lasting relationships with our customers through reliable service and transparency.</p>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-users"></i>
+                            <h4 data-i18n="value_community">Community</h4>
+                            <p>Supporting local farmers and contributing to the growth of Ethiopian agriculture.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>10,000+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Products Available</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Local Suppliers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Customer Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="brand">FreshMart</h3>
+                    <p data-i18n="footer_tagline">Your trusted online supermarket for fresh, quality groceries delivered to your doorstep.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                        <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer_contact_info">Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +251-911-123456</p>
+                    <p><i class="fas fa-envelope"></i> info@freshmart.et</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreshMart. <span data-i18n="footer_rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

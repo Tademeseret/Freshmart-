@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - FreshMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shopping-basket"></i>
+                <span data-i18n="brand">FreshMart</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+                <li><a href="products.html" class="nav-link" data-i18n="nav_products">Products</a></li>
+                <li><a href="about.html" class="nav-link" data-i18n="nav_about">About</a></li>
+                <li><a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+                <li><a href="login.html" class="nav-link" id="auth-link" data-i18n="nav_login">Login</a></li>
+                <li><a href="admin.html" class="nav-link admin-link" id="admin-link" style="display: none;" data-i18n="nav_admin">Admin</a></li>
+                <li><a href="cart.html" class="nav-link cart-link active">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button></li>
+                <li>
+                    <select id="lang-select">
+                        <option value="en">English</option>
+                        <option value="am">አማርኛ</option>
+                        <option value="om">Afaan Oromoo</option>
+                        <option value="ti">ትግርኛ</option>
+                        <option value="so">Soomaali</option>
+                    </select>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <h1 class="page-title" data-i18n="shopping_cart">Shopping Cart</h1>
+            
+            <div class="cart-container">
+                <div class="cart-items" id="cart-items">
+                    <!-- Cart items will be loaded by JavaScript -->
+                </div>
+                
+                <div class="cart-summary">
+                    <h3 data-i18n="order_summary">Order Summary</h3>
+                    <div class="summary-row">
+                        <span data-i18n="subtotal">Subtotal:</span>
+                        <span id="subtotal">ETB 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span data-i18n="delivery_fee">Delivery Fee:</span>
+                        <span id="delivery-fee">ETB 50.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span data-i18n="total">Total:</span>
+                        <span id="total">ETB 50.00</span>
+                    </div>
+                    <button class="checkout-btn" onclick="proceedToCheckout()">
+                        <span data-i18n="proceed_checkout">Proceed to Checkout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 data-i18n="checkout">Checkout</h2>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="customer-name" data-i18n="label_full_name">Full Name:</label>
+                    <input type="text" id="customer-name" required maxlength="50" pattern="[A-Za-z\s]{1,50}" data-i18n-placeholder="ph_customer_name" placeholder="Letters only, max 50">
+                    <span class="error-message" id="customer-name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="customer-phone" data-i18n="label_phone">Phone Number:</label>
+                    <input type="tel" id="customer-phone" required maxlength="20" pattern="^\+?[0-9]{1,20}$" data-i18n-placeholder="ph_customer_phone" placeholder="+ and digits only, max 20">
+                    <span class="error-message" id="customer-phone-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="customer-address" data-i18n="label_address">Delivery Address:</label>
+                    <textarea id="customer-address" required maxlength="100" data-i18n-placeholder="ph_customer_address" placeholder="Letters, numbers, commas, spaces, max 100"></textarea>
+                    <span class="error-message" id="customer-address-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="payment-method" data-i18n="label_payment_method">Payment Method:</label>
+                    <select id="payment-method" required>
+                        <option value="" data-i18n="opt_select_payment">Select Payment Method</option>
+                        <option value="telebirr">TeleBirr</option>
+                        <option value="cbe-birr">CBE Birr</option>
+                        <option value="mpesa">M-Pesa</option>
+                        <option value="cash" data-i18n="cash_on_delivery">Cash on Delivery</option>
+                    </select>
+                </div>
+                <div id="payment-details" class="form-group" style="display: none;">
+                    <label for="payment-phone" data-i18n="label_payment_phone">Payment Phone Number:</label>
+                    <input type="tel" id="payment-phone" maxlength="20" pattern="^\+[0-9]{1,20}$" data-i18n-placeholder="ph_payment_phone" placeholder="Must start with +, digits only, max 20">
+                    <span class="error-message" id="payment-phone-error"></span>
+                </div>
+                <div class="order-total">
+                    <strong><span data-i18n="total">Total:</span> <span id="checkout-total">ETB 0.00</span></strong>
+                </div>
+                <button type="submit" class="place-order-btn" data-i18n="place_order">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="brand">FreshMart</h3>
+                    <p data-i18n="footer_tagline">Your trusted online supermarket for fresh, quality groceries delivered to your doorstep.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                        <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer_contact_info">Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +251-911-123456</p>
+                    <p><i class="fas fa-envelope"></i> info@freshmart.et</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreshMart. <span data-i18n="footer_rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FreshMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shopping-basket"></i>
+                <span data-i18n="brand">FreshMart</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+                <li><a href="products.html" class="nav-link" data-i18n="nav_products">Products</a></li>
+                <li><a href="about.html" class="nav-link" data-i18n="nav_about">About</a></li>
+                <li><a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+                <li><a href="login.html" class="nav-link active" id="auth-link" data-i18n="nav_login">Login</a></li>
+                <li><a href="admin.html" class="nav-link admin-link" id="admin-link" style="display: none;" data-i18n="nav_admin">Admin</a></li>
+                <li><a href="cart.html" class="nav-link cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button></li>
+                <li>
+                    <select id="lang-select">
+                        <option value="en">English</option>
+                        <option value="am">አማርኛ</option>
+                        <option value="om">Afaan Oromoo</option>
+                        <option value="ti">ትግርኛ</option>
+                        <option value="so">Soomaali</option>
+                    </select>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="showLogin()" data-i18n="tab_login">Login</button>
+                    <button class="tab-btn" onclick="showSignup()" data-i18n="tab_signup">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form active">
+                    <h2 data-i18n="login_welcome">Welcome Back!</h2>
+                    <p data-i18n="login_subtitle">Sign in to your FreshMart account</p>
+                    
+                    <form id="login-form-element">
+                        <div class="form-group">
+                            <label for="login-email" data-i18n="label_email">Email Address</label>
+                            <input type="email" id="login-email" required>
+                            <span class="error-message" id="login-email-error"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="login-password" data-i18n="label_password">Password</label>
+                            <div class="password-input">
+                                <input type="password" id="login-password" required maxlength="50">
+                                <button type="button" class="password-toggle" onclick="togglePassword('login-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="login-password-error"></span>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember-me">
+                                <span class="checkmark"></span>
+                                <span data-i18n="remember_me">Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-password" data-i18n="forgot_password">Forgot Password?</a>
+                        </div>
+                        
+                        <button type="submit" class="auth-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span data-i18n="btn_sign_in">Sign In</span>
+                        </button>
+                    </form>
+                    
+                    <div class="auth-divider">
+                        <span data-i18n="or">or</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button class="social-btn google-btn">
+                            <i class="fab fa-google"></i>
+                            <span data-i18n="continue_google">Continue with Google</span>
+                        </button>
+                        <button class="social-btn facebook-btn">
+                            <i class="fab fa-facebook-f"></i>
+                            <span data-i18n="continue_facebook">Continue with Facebook</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" class="auth-form">
+                    <h2 data-i18n="signup_create">Create Account</h2>
+                    <p data-i18n="signup_subtitle">Join FreshMart for fresh groceries delivered to your door</p>
+                    
+                    <form id="signup-form-element">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="signup-firstname" data-i18n="label_first_name">First Name</label>
+                                <input type="text" id="signup-firstname" required maxlength="50" pattern="[A-Za-z\s]{1,50}">
+                                <span class="error-message" id="signup-firstname-error"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="signup-lastname" data-i18n="label_last_name">Last Name</label>
+                                <input type="text" id="signup-lastname" required maxlength="50" pattern="[A-Za-z\s]{1,50}">
+                                <span class="error-message" id="signup-lastname-error"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signup-email" data-i18n="label_email">Email Address</label>
+                            <input type="email" id="signup-email" required>
+                            <span class="error-message" id="signup-email-error"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signup-phone" data-i18n="label_phone">Phone Number</label>
+                            <input type="tel" id="signup-phone" placeholder="+251-911-123456" required>
+                            <span class="error-message" id="signup-phone-error"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signup-password" data-i18n="label_password">Password</label>
+                            <div class="password-input">
+                                <input type="password" id="signup-password" required maxlength="50">
+                                <button type="button" class="password-toggle" onclick="togglePassword('signup-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength" id="password-strength"></div>
+                            <span class="error-message" id="signup-password-error"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirm-password" data-i18n="label_confirm_password">Confirm Password</label>
+                            <div class="password-input">
+                                <input type="password" id="confirm-password" required maxlength="50">
+                                <button type="button" class="password-toggle" onclick="togglePassword('confirm-password')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-message" id="confirm-password-error"></span>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agree-terms" required>
+                                <span class="checkmark"></span>
+                                <span data-i18n="agree_terms_prefix">I agree to the </span><a href="#" data-i18n="terms_of_service">Terms of Service</a> <span>&nbsp;</span><span data-i18n="and">and</span> <a href="#" data-i18n="privacy_policy">Privacy Policy</a>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="auth-btn">
+                            <i class="fas fa-user-plus"></i>
+                            <span data-i18n="btn_create_account">Create Account</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="brand">FreshMart</h3>
+                    <p data-i18n="footer_tagline">Your trusted online supermarket for fresh, quality groceries delivered to your doorstep.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                        <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer_contact_info">Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +251-911-123456</p>
+                    <p><i class="fas fa-envelope"></i> info@freshmart.et</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreshMart. <span data-i18n="footer_rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

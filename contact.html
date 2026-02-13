@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - FreshMart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shopping-basket"></i>
+                <span data-i18n="brand">FreshMart</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link" data-i18n="nav_home">Home</a></li>
+                <li><a href="products.html" class="nav-link" data-i18n="nav_products">Products</a></li>
+                <li><a href="about.html" class="nav-link" data-i18n="nav_about">About</a></li>
+                <li><a href="contact.html" class="nav-link active" data-i18n="nav_contact">Contact</a></li>
+                <li><a href="login.html" class="nav-link" id="auth-link" data-i18n="nav_login">Login</a></li>
+                <li><a href="admin.html" class="nav-link admin-link" id="admin-link" style="display: none;" data-i18n="nav_admin">Admin</a></li>
+                <li><a href="cart.html" class="nav-link cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button></li>
+                <li>
+                    <select id="lang-select">
+                        <option value="en">English</option>
+                        <option value="am">አማርኛ</option>
+                        <option value="om">Afaan Oromoo</option>
+                        <option value="ti">ትግርኛ</option>
+                        <option value="so">Soomaali</option>
+                    </select>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h1 class="page-title" data-i18n="contact_us">Contact Us</h1>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2 data-i18n="get_in_touch">Get in Touch</h2>
+                    <p data-i18n="contact_intro">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4 data-i18n="address">Address</h4>
+                                <p>Bole Road, Addis Ababa<br>Ethiopia</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4 data-i18n="phone">Phone</h4>
+                                <p>+251-911-123456<br>+251-911-654321</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4 data-i18n="email">Email</h4>
+                                <p>info@freshmart.et<br>support@freshmart.et</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4 data-i18n="business_hours">Business Hours</h4>
+                                <p>Mon - Sat: 8:00 AM - 10:00 PM<br>Sunday: 9:00 AM - 8:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name" data-i18n="label_full_name">Full Name *</label>
+                            <input type="text" id="name" name="name" required maxlength="30" pattern="[A-Za-z\s]{1,30}" data-i18n-placeholder="ph_contact_name" placeholder="Letters only, max 30">
+                            <span class="error-message" id="name-error"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" data-i18n="label_email">Email Address *</label>
+                            <input type="email" id="email" name="email" required maxlength="50" data-i18n-placeholder="ph_contact_email" placeholder="Valid email, max 50">
+                            <span class="error-message" id="email-error"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" data-i18n="label_phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" maxlength="20" pattern="^\+[0-9]{1,20}$" data-i18n-placeholder="ph_contact_phone" placeholder="+ and digits only, max 20">
+                            <span class="error-message" id="phone-error"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject" data-i18n="label_subject">Subject *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="" data-i18n="opt_select_subject">Select a subject</option>
+                                <option value="general" data-i18n="subject_general">General Inquiry</option>
+                                <option value="order" data-i18n="subject_order">Order Support</option>
+                                <option value="delivery" data-i18n="subject_delivery">Delivery Issue</option>
+                                <option value="product" data-i18n="subject_product">Product Question</option>
+                                <option value="complaint" data-i18n="subject_complaint">Complaint</option>
+                                <option value="suggestion" data-i18n="subject_suggestion">Suggestion</option>
+                            </select>
+                            <span class="error-message" id="subject-error"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" data-i18n="label_message">Message *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Please describe your inquiry in detail..."></textarea>
+                            <span class="error-message" id="message-error"></span>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span data-i18n="btn_send_message">Send Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content success-modal">
+            <span class="close">&times;</span>
+            <i class="fas fa-check-circle"></i>
+            <h2 data-i18n="modal_message_sent">Message Sent Successfully!</h2>
+            <p data-i18n="modal_message_sent_desc">Thank you for contacting us. We'll get back to you within 24 hours.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="brand">FreshMart</h3>
+                    <p data-i18n="footer_tagline">Your trusted online supermarket for fresh, quality groceries delivered to your doorstep.</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer_quick_links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                        <li><a href="products.html" data-i18n="nav_products">Products</a></li>
+                        <li><a href="about.html" data-i18n="nav_about">About</a></li>
+                        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer_contact_info">Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +251-911-123456</p>
+                    <p><i class="fas fa-envelope"></i> info@freshmart.et</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Addis Ababa, Ethiopia</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreshMart. <span data-i18n="footer_rights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
